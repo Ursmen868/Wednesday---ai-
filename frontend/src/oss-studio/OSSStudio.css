@@ -1,0 +1,636 @@
+.oss-ide {
+  width: 100%;
+  height: min(78vh, 900px);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #d8dee9;
+  background: #111318;
+  border: 1px solid #30343e;
+  border-radius: 8px;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.oss-ide button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+.oss-ide-toolbar {
+  height: 43px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  background: #191c23;
+  border-bottom: 1px solid #30343e;
+}
+.oss-ide-brand,.oss-ide-actions { display:flex; align-items:center; gap:12px; }
+.oss-ide-brand strong { font-size:11px; letter-spacing:1px; }
+.oss-ide-brand-mark {
+  display:grid; place-items:center; width:23px; height:23px;
+  color:#fff; background:#c52d4b; border-radius:5px; font-weight:800;
+}
+.oss-ide-edition { color:#9b7780; font-size:9px; }
+.oss-ide-actions button { display:flex; align-items:center; gap:5px; padding:6px; color:#b9c0cd; }
+.oss-ide-actions button:hover { color:#fff; background:#292e38; }
+.oss-ide-workspace { display:flex; flex:1; min-height:0; }
+.oss-ide-activity {
+  width:43px; flex-shrink:0; display:flex; flex-direction:column;
+  align-items:center; gap:9px; padding-top:12px;
+  background:#191c23; border-right:1px solid #30343e;
+}
+.oss-ide-activity button { padding:7px; color:#838b99; }
+.oss-ide-activity button.selected { color:#f16a82; border-left:2px solid #e34b67; }
+.oss-ide-explorer {
+  width:190px; flex-shrink:0; overflow:auto;
+  background:#171a20; border-right:1px solid #30343e;
+}
+.oss-ide-side-heading { padding:13px 12px; color:#aeb6c4; font-size:10px; letter-spacing:1px; }
+.oss-ide-folder,.oss-ide-file { display:flex; align-items:center; gap:8px; padding:6px 10px; }
+.oss-ide-folder { color:#c2c8d2; }
+.oss-ide-file { width:100%; padding-left:30px!important; color:#aeb6c4!important; text-align:left; }
+.oss-ide-file.active,.oss-ide-file:hover { color:#fff!important; background:#292e38!important; }
+.oss-ide-new-file { padding:8px; display:grid; gap:6px; }
+.oss-ide-new-file input { min-width:0; padding:6px; color:#fff; background:#101218; border:1px solid #454b59; }
+.oss-ide-new-file button { padding:5px; text-align:left; color:#e78394; }
+.oss-ide-placeholder { padding:12px; color:#929baa; font-size:11px; }
+.oss-ide-main { min-width:0; flex:1; display:flex; flex-direction:column; }
+.oss-ide-tabs { min-height:37px; display:flex; overflow:auto; background:#191c23; border-bottom:1px solid #30343e; }
+.oss-ide-tabs button { display:flex; align-items:center; gap:8px; padding:0 12px; white-space:nowrap; border-right:1px solid #30343e; color:#9ca5b3; }
+.oss-ide-tabs button.active { color:#f3f4f6; background:#111318; border-top:2px solid #d84a65; }
+.oss-ide-tabs button span { display:flex; padding:2px; }
+.oss-ide-breadcrumb { min-height:30px; display:flex; align-items:center; gap:7px; padding:0 14px; color:#9ca5b3; background:#111318; }
+.oss-ide-editor { flex:1; min-height:130px; overflow:auto; }
+.oss-ide-editor .cm-editor { height:100%; font-size:13px; }
+.oss-ide-editor .cm-scroller { overflow:auto; }
+.oss-ide-bottom { height:145px; flex-shrink:0; border-top:1px solid #30343e; background:#14171d; }
+.oss-ide-panel-tabs { height:34px; display:flex; gap:20px; padding:0 14px; border-bottom:1px solid #30343e; }
+.oss-ide-panel-tabs button { color:#8f98a7; font-size:10px; letter-spacing:.7px; }
+.oss-ide-panel-tabs button.active { color:#f1788d; border-bottom:1px solid #e34b67; }
+.oss-ide-panel-content { padding:13px 15px; color:#aab2bf; }
+.oss-ide-prompt { color:#e16b81; margin-right:9px; }
+.oss-ide-status { min-height:23px; display:flex; justify-content:space-between; gap:8px; padding:3px 10px; color:#c8d0dc; background:#842d43; font-size:9px; }
+@media(max-width:650px) {
+  .oss-ide { height:75vh; min-height:470px; }
+  .oss-ide-explorer { width:125px; }
+  .oss-ide-edition { display:none; }
+  .oss-ide-toolbar { padding:0 7px; }
+  .oss-ide-brand,.oss-ide-actions { gap:5px; }
+  .oss-ide-actions button { padding:5px 3px; }
+  .oss-ide-status { font-size:8px; }
+}
+
+/* WEDNESDAY: compact OSS editor for phone landscape */
+@media screen and (orientation: landscape) and
+  (max-height: 600px) and (max-width: 1000px) {
+
+  .oss-studio {
+    height: calc(100dvh - 76px);
+    min-height: 0;
+    gap: 6px;
+  }
+
+  .oss-studio-heading {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .oss-studio-heading h1 {
+    margin: 2px 0;
+    font-size: 16px;
+  }
+
+  .oss-studio-heading p {
+    display: none;
+  }
+
+  .oss-ide {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    border-radius: 5px;
+  }
+
+  .oss-ide-toolbar {
+    height: 35px;
+    padding: 0 7px;
+  }
+
+  .oss-ide-activity {
+    width: 35px;
+    gap: 3px;
+    padding-top: 5px;
+  }
+
+  .oss-ide-activity button {
+    padding: 5px;
+  }
+
+  .oss-ide-explorer {
+    width: 115px;
+  }
+
+  .oss-ide-side-heading {
+    padding: 7px;
+  }
+
+  .oss-ide-tabs {
+    min-height: 29px;
+  }
+
+  .oss-ide-tabs button {
+    padding: 0 7px;
+  }
+
+  .oss-ide-breadcrumb {
+    min-height: 23px;
+    padding: 0 8px;
+  }
+
+  .oss-ide-editor {
+    min-height: 0;
+  }
+
+  .oss-ide-editor .cm-editor {
+    height: 100%;
+  }
+
+  .oss-ide-bottom {
+    height: 65px;
+    flex-shrink: 0;
+    overflow: auto;
+  }
+
+  .oss-ide-panel-tabs {
+    height: 27px;
+    gap: 12px;
+    padding: 0 8px;
+  }
+
+  .oss-ide-panel-content {
+    padding: 5px 9px;
+  }
+
+  .oss-ide-status {
+    min-height: 18px;
+    padding: 2px 6px;
+    font-size: 7px;
+  }
+}
+
+/* Extra-short landscape screens */
+@media screen and (orientation: landscape) and
+  (max-height: 430px) and (max-width: 900px) {
+
+  .oss-studio {
+    height: calc(100dvh - 68px);
+  }
+
+  .oss-studio-heading h1 {
+    font-size: 13px;
+  }
+
+  .oss-ide-bottom {
+    height: 48px;
+  }
+
+  .oss-ide-panel-tabs {
+    height: 22px;
+  }
+}
+
+/* WEDNESDAY — OSS Code Studio visual refinement */
+
+.oss-ide {
+  --ide-line: rgba(255,255,255,.09);
+  --ide-panel: #15171e;
+  --ide-panel-raised: #1b1e27;
+  --ide-accent: var(--accent, #d52b50);
+  --ide-accent-soft: var(--accent-soft, rgba(213,43,80,.14));
+  border: 1px solid var(--ide-line);
+  border-radius: 11px;
+  background: #101116;
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+
+.oss-ide button {
+  transition: color .16s ease, background .16s ease,
+    border-color .16s ease, opacity .16s ease;
+}
+
+.oss-ide button:focus-visible,
+.oss-ide input:focus-visible {
+  outline: 2px solid var(--ide-accent);
+  outline-offset: 2px;
+}
+
+.oss-ide-toolbar {
+  min-height: 45px;
+  background: linear-gradient(180deg, #1c1f27, #171920);
+  border-bottom-color: var(--ide-line);
+}
+
+.oss-ide-brand {
+  min-width: 0;
+}
+
+.oss-ide-brand-mark {
+  flex: 0 0 auto;
+  color: #fff;
+  background: var(--ide-accent);
+  box-shadow: 0 0 16px var(--ide-accent-soft);
+}
+
+.oss-ide-brand strong {
+  color: #e9eaf0;
+  font-size: 10px;
+  letter-spacing: 1.15px;
+}
+
+.oss-ide-edition {
+  padding-left: 10px;
+  border-left: 1px solid var(--ide-line);
+  color: #858b99;
+}
+
+.oss-ide-actions button {
+  min-height: 30px;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.oss-ide-actions button:hover {
+  color: #fff;
+  background: var(--ide-accent-soft);
+  border-color: color-mix(in srgb, var(--ide-accent) 30%, transparent);
+}
+
+.oss-ide-workspace {
+  background: #101116;
+}
+
+.oss-ide-activity {
+  width: 45px;
+  gap: 8px;
+  padding-top: 11px;
+  background: #171920;
+  border-right-color: var(--ide-line);
+}
+
+.oss-ide-activity button {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 36px;
+  padding: 7px;
+  border-left: 2px solid transparent;
+  border-radius: 5px;
+  color: #858c9a;
+}
+
+.oss-ide-activity button:hover {
+  color: #e8eaf0;
+  background: rgba(255,255,255,.055);
+}
+
+.oss-ide-activity button.selected {
+  color: var(--ide-accent);
+  background: var(--ide-accent-soft);
+  border-left-color: var(--ide-accent);
+}
+
+.oss-ide-explorer {
+  width: 200px;
+  background: #15171e;
+  border-right-color: var(--ide-line);
+}
+
+.oss-ide-side-heading {
+  padding: 14px 12px 11px;
+  color: #aeb5c3;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.oss-ide-folder {
+  min-height: 32px;
+  color: #d0d4dd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .35px;
+}
+
+.oss-ide-file {
+  min-height: 31px;
+  padding-left: 30px !important;
+  color: #a6adbb !important;
+  font-size: 11px;
+}
+
+.oss-ide-file svg {
+  color: #8994aa;
+  flex-shrink: 0;
+}
+
+.oss-ide-file.active,
+.oss-ide-file:hover {
+  color: #f2f3f7 !important;
+  background: var(--ide-accent-soft) !important;
+}
+
+.oss-ide-file.active svg {
+  color: var(--ide-accent);
+}
+
+.oss-ide-new-file {
+  margin: 7px;
+  padding: 9px;
+  border: 1px solid var(--ide-line);
+  border-radius: 7px;
+  background: rgba(0,0,0,.16);
+}
+
+.oss-ide-new-file input {
+  width: 100%;
+  border-radius: 5px;
+  border-color: var(--ide-line);
+  font: inherit;
+}
+
+.oss-ide-new-file input:focus {
+  border-color: var(--ide-accent);
+}
+
+.oss-ide-new-file button {
+  border-radius: 4px;
+}
+
+.oss-ide-new-file button:hover {
+  color: var(--ide-accent);
+  background: var(--ide-accent-soft);
+}
+
+.oss-ide-placeholder {
+  line-height: 1.7;
+}
+
+.oss-ide-main {
+  background: #101116;
+}
+
+.oss-ide-tabs {
+  min-height: 39px;
+  background: #171920;
+  border-bottom-color: var(--ide-line);
+  scrollbar-width: thin;
+}
+
+.oss-ide-tabs button {
+  min-height: 39px;
+  gap: 7px;
+  color: #9299a8;
+  border-right-color: var(--ide-line);
+  font-size: 10px;
+}
+
+.oss-ide-tabs button:hover {
+  color: #e5e7ed;
+  background: rgba(255,255,255,.035);
+}
+
+.oss-ide-tabs button.active {
+  color: #f2f3f7;
+  background: #101116;
+  border-top: 2px solid var(--ide-accent);
+}
+
+.oss-ide-tabs button.active > svg {
+  color: var(--ide-accent);
+}
+
+.oss-ide-tabs button span {
+  border-radius: 4px;
+}
+
+.oss-ide-tabs button span:hover {
+  color: #fff;
+  background: rgba(255,255,255,.1);
+}
+
+.oss-ide-breadcrumb {
+  min-height: 32px;
+  color: #929aaa;
+  background: #101116;
+  border-bottom: 1px solid rgba(255,255,255,.035);
+  font-size: 10px;
+}
+
+.oss-ide-breadcrumb svg:first-child {
+  color: var(--ide-accent);
+}
+
+.oss-ide-editor {
+  background: #101116;
+}
+
+.oss-ide-editor .cm-editor {
+  background: #101116;
+  color: #d8dee9;
+  font-size: 13px;
+}
+
+.oss-ide-editor .cm-gutters {
+  background: #13151b;
+  border-right: 1px solid var(--ide-line);
+}
+
+.oss-ide-editor .cm-activeLine,
+.oss-ide-editor .cm-activeLineGutter {
+  background: rgba(255,255,255,.045);
+}
+
+.oss-ide-editor .cm-cursor {
+  border-left-color: var(--ide-accent);
+}
+
+.oss-ide-editor .cm-selectionBackground {
+  background: color-mix(in srgb, var(--ide-accent) 27%, transparent) !important;
+}
+
+.oss-ide-bottom {
+  height: 138px;
+  background: #14161d;
+  border-top-color: var(--ide-line);
+}
+
+.oss-ide-panel-tabs {
+  gap: 22px;
+  border-bottom-color: var(--ide-line);
+}
+
+.oss-ide-panel-tabs button {
+  position: relative;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.oss-ide-panel-tabs button:hover {
+  color: #e8eaf0;
+}
+
+.oss-ide-panel-tabs button.active {
+  color: var(--ide-accent);
+  border-bottom-color: var(--ide-accent);
+}
+
+.oss-ide-panel-content {
+  color: #aeb5c2;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.oss-ide-prompt {
+  color: var(--ide-accent);
+  font-weight: 700;
+}
+
+.oss-ide-status {
+  min-height: 25px;
+  align-items: center;
+  background: color-mix(in srgb, var(--ide-accent) 72%, #171920);
+  color: #fff;
+  font-size: 8px;
+  letter-spacing: .35px;
+}
+
+@media (max-width: 650px) {
+  .oss-ide {
+    border-radius: 8px;
+  }
+
+  .oss-ide-toolbar {
+    min-height: 42px;
+  }
+
+  .oss-ide-brand strong {
+    font-size: 9px;
+    letter-spacing: .65px;
+  }
+
+  .oss-ide-explorer {
+    width: 135px;
+  }
+
+  .oss-ide-activity {
+    width: 38px;
+  }
+
+  .oss-ide-tabs button {
+    padding: 0 9px;
+  }
+
+  .oss-ide-bottom {
+    height: 112px;
+  }
+
+  .oss-ide-panel-tabs {
+    gap: 15px;
+  }
+
+  .oss-ide-status {
+    gap: 5px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .oss-ide-explorer {
+    width: 108px;
+  }
+
+  .oss-ide-activity {
+    width: 34px;
+  }
+
+  .oss-ide-activity button {
+    width: 30px;
+    height: 33px;
+    padding: 6px;
+  }
+
+  .oss-ide-side-heading {
+    padding: 10px 7px;
+    font-size: 8px;
+  }
+
+  .oss-ide-folder {
+    gap: 4px;
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .oss-ide-file {
+    gap: 5px;
+    padding-left: 8px !important;
+    font-size: 9px;
+  }
+
+  .oss-ide-brand {
+    gap: 6px;
+  }
+
+  .oss-ide-actions {
+    gap: 2px;
+  }
+
+  .oss-ide-actions button {
+    gap: 3px;
+    padding: 5px;
+    font-size: 9px;
+  }
+
+  .oss-ide-bottom {
+    height: 100px;
+  }
+
+  .oss-ide-panel-tabs {
+    gap: 10px;
+    padding: 0 8px;
+  }
+
+  .oss-ide-panel-tabs button {
+    font-size: 8px;
+  }
+
+  .oss-ide-status {
+    font-size: 6px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .oss-ide-file,
+  .oss-ide-activity button,
+  .oss-ide-actions button {
+    transition: background .16s ease, color .16s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oss-ide *,
+  .oss-ide *::before,
+  .oss-ide *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

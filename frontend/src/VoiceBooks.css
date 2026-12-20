@@ -1,0 +1,1785 @@
+.voice-books-workspace { max-width: 1180px; }
+.voice-books-layout { display: grid; grid-template-columns: minmax(230px, .72fr) minmax(0, 1.7fr); gap: 16px; margin-top: 26px; align-items: start; }
+.voice-books-library, .voice-books-reader { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: rgba(15,13,17,.82); overflow: hidden; }
+.voice-books-panel-heading, .voice-books-reader-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 16px; border-bottom:1px solid var(--line); }
+.voice-books-panel-heading strong { font: 10px var(--mono); letter-spacing:1px; color:#e9dfe2; }
+.voice-books-panel-heading button { border:0; background:transparent; color:#aaa; cursor:pointer; }
+.voice-books-upload { padding:14px; border-bottom:1px solid var(--line); display:grid; gap:10px; }
+.voice-books-upload input { width:100%; min-width:0; color:#aaa; font:10px var(--mono); }
+.voice-books-upload input::file-selector-button { border:1px solid var(--line); border-radius:5px; padding:8px; background:#20171c; color:#eee; margin-right:8px; }
+.voice-books-upload button, .voice-books-actions button, .voice-books-pagination button { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid rgba(215,75,98,.28); border-radius:6px; padding:10px 12px; background:rgba(177,39,62,.12); color:#f1dfe3; font:9px var(--mono); letter-spacing:.4px; cursor:pointer; }
+.voice-books-upload button:disabled, .voice-books-actions button:disabled, .voice-books-pagination button:disabled { opacity:.38; cursor:not-allowed; }
+.voice-books-upload small { color:#776b70; font:9px var(--mono); }
+.voice-books-list { max-height:420px; overflow:auto; padding:7px; }
+.voice-book-item { width:100%; display:flex; align-items:flex-start; gap:10px; text-align:left; border:1px solid transparent; border-radius:6px; padding:11px 9px; color:#bdb1b6; background:transparent; cursor:pointer; }
+.voice-book-item.selected { border-color:rgba(213,43,80,.28); background:rgba(173,35,59,.12); color:#fff; }
+.voice-book-item span { min-width:0; display:grid; gap:5px; }
+.voice-book-item strong { font-size:11px; font-weight:600; overflow-wrap:anywhere; }
+.voice-book-item small { color:#8d7e84; font:8px var(--mono); }
+.voice-books-empty { min-height:110px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:9px; padding:22px; text-align:center; color:#8c7d83; font-size:11px; }
+.voice-books-reader-heading { align-items:flex-start; }
+.voice-books-reader-heading > div { display:grid; gap:6px; min-width:0; }
+.voice-books-reader-heading > div span { color:#a36b78; font:9px var(--mono); letter-spacing:1.2px; }
+.voice-books-reader-heading > div strong { color:#f0e6e9; font:600 15px var(--display); overflow-wrap:anywhere; }
+.voice-books-voice-state { display:inline-flex; align-items:center; gap:6px; color:#b9aab0; font:8px var(--mono); white-space:nowrap; }
+.voice-books-text { padding:22px; min-height:260px; max-height:48vh; overflow:auto; color:#d1c6cb; font:13px/1.85 var(--display); white-space:pre-wrap; overflow-wrap:anywhere; }
+.voice-books-explanation { margin:0 18px 18px; padding:15px; border:1px solid rgba(213,43,80,.22); border-radius:7px; background:rgba(147,28,49,.09); }
+.voice-books-explanation > div { display:flex; align-items:center; gap:7px; color:#e77d8f; font:9px var(--mono); letter-spacing:.8px; }
+.voice-books-explanation p { margin:10px 0 0; color:#e2d7db; font:12px/1.75 var(--display); white-space:pre-wrap; }
+.voice-books-actions { display:flex; flex-wrap:wrap; gap:8px; padding:0 18px 16px; }
+.voice-books-actions button:first-child { background:#a92a43; color:white; }
+.voice-books-pagination { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 18px; border-top:1px solid var(--line); color:#8b7d83; font:8px var(--mono); }
+.voice-books-pagination > div { display:flex; gap:7px; }
+.voice-books-pagination button { padding:8px; }
+.voice-books-remove { display:flex; align-items:center; gap:6px; margin:0 18px 16px auto; border:0; background:transparent; color:#967b83; font:8px var(--mono); cursor:pointer; }
+.voice-books-notice, .voice-books-error { margin:12px 18px 0; padding:9px 11px; border-radius:5px; font-size:11px; }
+.voice-books-notice { color:#b9d4bd; background:rgba(76,145,89,.1); }
+.voice-books-error { color:#f0a5af; background:rgba(180,45,65,.12); }
+.voice-books-footnote { margin-top:13px; color:#75666d; font:8px var(--mono); letter-spacing:.8px; }
+.reader-empty { min-height:360px; }
+.reader-empty strong { color:#d7cbd0; font:10px var(--mono); letter-spacing:1px; }
+.voice-books-spin { animation: voice-books-spin 1s linear infinite; }
+@keyframes voice-books-spin { to { transform:rotate(360deg); } }
+@media(max-width:760px) { .voice-books-layout { grid-template-columns:1fr; } .voice-books-list { max-height:220px; } .voice-books-text { max-height:42vh; padding:17px; } .voice-books-pagination { align-items:flex-start; flex-direction:column; } .voice-books-actions button { flex:1 1 42%; } }
+
+
+.voice-books-tabs { display:flex; gap:8px; margin:22px 0 0; border-bottom:1px solid var(--line); }
+.voice-books-tabs button { display:inline-flex; align-items:center; gap:8px; padding:11px 15px; border:1px solid transparent; border-bottom:0; border-radius:6px 6px 0 0; background:transparent; color:#a99ba1; font:9px var(--mono); letter-spacing:.7px; cursor:pointer; }
+.voice-books-tabs button.active { border-color:var(--line); background:rgba(20,15,19,.8); color:#fff; }
+.voice-books-discover { border:1px solid var(--line); border-top:0; border-radius:0 0 10px 10px; background:rgba(15,13,17,.82); padding:17px; }
+.voice-books-search { display:flex; gap:9px; }
+.voice-books-search input { flex:1; min-width:0; border:1px solid var(--line); border-radius:6px; padding:12px; outline:none; background:#100d10; color:#eee; font:11px var(--display); }
+.voice-books-search input:focus { border-color:rgba(213,43,80,.55); }
+.voice-books-search button, .voice-books-discover-item button, .voice-books-catalogue-footer button { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:1px solid rgba(215,75,98,.28); border-radius:6px; padding:10px 12px; background:rgba(177,39,62,.14); color:#f1dfe3; font:9px var(--mono); cursor:pointer; white-space:nowrap; }
+.voice-books-search button:disabled, .voice-books-discover-item button:disabled, .voice-books-catalogue-footer button:disabled { opacity:.4; cursor:not-allowed; }
+.voice-books-catalogue-note { margin:14px 0 8px; color:#a36b78; font:8px var(--mono); letter-spacing:1px; }
+.voice-books-discover-list { display:grid; gap:8px; }
+.voice-books-discover-item { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px; border:1px solid var(--line); border-radius:7px; background:rgba(255,255,255,.015); }
+.voice-books-discover-info { display:grid; gap:5px; min-width:0; }
+.voice-books-discover-info strong { color:#eee2e6; font:600 12px var(--display); overflow-wrap:anywhere; }
+.voice-books-discover-info span { color:#a99ba1; font:10px var(--display); }
+.voice-books-discover-info small { color:#82747b; font:8px var(--mono); }
+.voice-books-catalogue-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; color:#8b7d83; font:8px var(--mono); }
+.voice-books-catalogue-footer > div { display:flex; align-items:center; gap:9px; }
+.voice-books-catalogue-footer button { padding:7px 9px; }
+.voice-books-legal { margin:14px 0 0; color:#81737a; font:9px/1.6 var(--display); }
+@media(max-width:600px) {
+  .voice-books-search { flex-direction:column; }
+  .voice-books-discover-item { align-items:flex-start; flex-direction:column; }
+  .voice-books-discover-item button { width:100%; }
+  .voice-books-catalogue-footer { align-items:flex-start; flex-direction:column; }
+}
+
+
+/* Reading progress and saved bookmarks */
+.voice-books-reading-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.voice-books-reading-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+  color: inherit;
+  cursor: pointer;
+}
+.voice-books-reading-tools button:disabled { opacity: .5; cursor: not-allowed; }
+.voice-books-reading-tools span { font-size: 11px; opacity: .65; }
+.voice-books-bookmarks {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 10px;
+}
+.voice-books-bookmarks > strong { font-size: 11px; letter-spacing: .08em; }
+.voice-books-bookmark { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.voice-books-bookmark-open {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid var(--border, rgba(255,255,255,.10));
+  border-radius: 7px;
+  background: rgba(255,255,255,.025);
+  color: inherit;
+  cursor: pointer;
+}
+.voice-books-bookmark-open span { overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; }
+.voice-books-bookmark-open small { font-size: 10px; opacity: .6; }
+.voice-books-bookmark-delete {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--border, rgba(255,255,255,.10));
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Library reading percentage */
+.voice-book-info { flex: 1; min-width: 0; }
+.voice-book-progress {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 3px;
+}
+.voice-book-progress-track {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.09);
+}
+.voice-book-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #d43d5c;
+  transition: width .25s ease;
+}
+.voice-book-progress small {
+  min-width: 53px;
+  text-align: right;
+}
+
+/* Current story and chapter navigation */
+.voice-books-chapter-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(160,30,55,.06);
+}
+.voice-books-current-chapter {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.voice-books-current-chapter small {
+  color: #a36b78;
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+}
+.voice-books-current-chapter strong {
+  color: #f0e6e9;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.voice-books-chapter-tools select {
+  max-width: 100%;
+  min-width: 145px;
+  padding: 9px;
+  border: 1px solid rgba(213,43,80,.3);
+  border-radius: 6px;
+  background: #20171c;
+  color: #eee;
+  font: 9px var(--mono);
+}
+
+/* Learning collections */
+.voice-books-collections {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(160,30,55,.045);
+}
+.voice-books-collections > strong {
+  font: 11px var(--mono);
+  letter-spacing: 1.2px;
+  color: #d45b75;
+}
+.voice-books-collections > p {
+  margin: 7px 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.voice-books-collection-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voice-books-collection-buttons button {
+  padding: 9px 11px;
+  border: 1px solid rgba(213,43,80,.3);
+  border-radius: 6px;
+  background: rgba(160,30,55,.08);
+  color: var(--text);
+  font: 10px var(--mono);
+  cursor: pointer;
+}
+.voice-books-collection-buttons button:active {
+  background: rgba(160,30,55,.2);
+}
+
+/* Open Tech Library */
+.voice-books-collection-buttons button.active {
+  border-color: #d45b75;
+  background: rgba(160,30,55,.22);
+  color: #f08ba0;
+}
+
+.voice-books-open-tech-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.voice-books-open-tech-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(0,0,0,.14);
+}
+
+.voice-books-open-tech-info {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.voice-books-open-tech-info > strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.voice-books-open-tech-info > span,
+.voice-books-open-tech-info > small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.voice-books-open-tech-info > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.voice-books-open-tech-item > a {
+  flex-shrink: 0;
+  padding: 9px 11px;
+  border: 1px solid rgba(213,43,80,.4);
+  border-radius: 6px;
+  color: #e47a91;
+  text-decoration: none;
+  font: 10px var(--mono);
+}
+
+.voice-books-open-tech-item > a:active {
+  background: rgba(160,30,55,.2);
+}
+
+.voice-books-open-tech-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .voice-books-open-tech-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .voice-books-open-tech-item > a {
+    text-align: center;
+  }
+}
+
+.voice-books-open-tech-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.voice-books-open-tech-actions button {
+  border: 1px solid var(--accent, #e33b4d);
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.voice-books-open-tech-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Book details panel */
+.voice-books-details {
+  margin: 14px 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255,255,255,.018);
+}
+.voice-books-details-heading {
+  margin-bottom: 13px;
+  color: #d66b80;
+  font: 9px var(--mono);
+  letter-spacing: 1.2px;
+}
+.voice-books-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+}
+.voice-books-details-grid > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.voice-books-details-grid small,
+.voice-books-details-progress small {
+  color: #897982;
+  font: 8px var(--mono);
+  letter-spacing: .5px;
+}
+.voice-books-details-grid strong {
+  color: #e2d7db;
+  font: 11px var(--display);
+  overflow-wrap: anywhere;
+}
+.voice-books-details-progress {
+  display: grid;
+  gap: 9px;
+  margin-top: 17px;
+}
+.voice-books-details-progress > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.voice-books-details-progress > div strong {
+  color: #e77d8f;
+  font: 10px var(--mono);
+}
+.voice-books-details-progress > span {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+}
+.voice-books-details-progress > span > span {
+  display: block;
+  height: 100%;
+  background: #c63c5b;
+  border-radius: inherit;
+}
+@media(max-width:420px) {
+  .voice-books-details-grid { grid-template-columns: 1fr; }
+}
+
+/* Library search, filters and sorting */
+.voice-books-library-tools {
+  display: grid;
+  gap: 9px;
+  padding: 12px 10px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.voice-books-library-tools input,
+.voice-books-library-filters select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 9px 10px;
+  outline: none;
+  background: #100d10;
+  color: #e8dce1;
+  font: 9px var(--mono);
+}
+.voice-books-library-tools input:focus,
+.voice-books-library-filters select:focus {
+  border-color: rgba(213,43,80,.55);
+}
+.voice-books-library-tools input::placeholder { color: #75676e; }
+.voice-books-library-filters {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 7px;
+}
+.voice-books-library-tools > small {
+  color: #927f87;
+  font: 8px var(--mono);
+  letter-spacing: .7px;
+}
+
+/* Reader customization */
+.voice-books-reader-settings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.voice-books-reader-settings > strong {
+  grid-column: 1 / -1;
+  color: #a36b78;
+  font: 9px var(--mono);
+  letter-spacing: 1px;
+}
+
+.voice-books-reader-settings label {
+  display: grid;
+  gap: 6px;
+  color: #a99ba1;
+  font: 8px var(--mono);
+}
+
+.voice-books-reader-settings select {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #100d10;
+  color: #eee;
+  font: 9px var(--mono);
+}
+
+.voice-books-text.reader-theme-dark {
+  background: #171217;
+  color: #e0d5da;
+}
+.voice-books-text.reader-theme-black {
+  background: #000;
+  color: #eee;
+}
+.voice-books-text.reader-theme-sepia {
+  background: #f1e4c8;
+  color: #493722;
+}
+.voice-books-text.reader-theme-light {
+  background: #f7f7f7;
+  color: #252525;
+}
+
+.voice-books-text.reader-spacing-compact { line-height: 1.45; }
+.voice-books-text.reader-spacing-normal { line-height: 1.85; }
+.voice-books-text.reader-spacing-relaxed { line-height: 2.2; }
+
+.voice-books-text.reader-width-narrow {
+  max-width: 620px;
+  margin-inline: auto;
+}
+.voice-books-text.reader-width-comfortable {
+  max-width: 850px;
+  margin-inline: auto;
+}
+.voice-books-text.reader-width-wide {
+  max-width: none;
+}
+
+@media(max-width:600px) {
+  .voice-books-reader-settings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Learning collection cards */
+.voice-books-collection-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.voice-books-collection-cards button {
+  display: grid;
+  gap: 8px;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #100d10;
+  color: #eee;
+  cursor: pointer;
+}
+
+.voice-books-collection-cards button.active {
+  border-color: #a33b55;
+  background: #211017;
+}
+
+.voice-books-collection-cards strong {
+  font-size: 13px;
+}
+
+.voice-books-collection-cards span {
+  color: #a99ba1;
+  font-size: 11px;
+}
+
+.voice-books-collection-cards small {
+  color: #bd7186;
+  font: 9px var(--mono);
+}
+
+@media(max-width:600px) {
+  .voice-books-collection-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Learning resource progress tracker */
+.voice-books-learning-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.voice-books-learning-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+}
+
+.voice-books-learning-summary strong {
+  font-size: 22px;
+}
+
+.voice-books-learning-summary span,
+.voice-books-learning-filter label,
+.voice-books-learning-filter > span,
+.voice-books-resource-progress-heading label {
+  font-size: 10px;
+  letter-spacing: .08em;
+  opacity: .7;
+}
+
+.voice-books-learning-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.voice-books-learning-filter select,
+.voice-books-resource-progress select {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: var(--panel, #171717);
+  color: inherit;
+}
+
+.voice-books-resource-progress {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+  max-width: 340px;
+}
+
+.voice-books-resource-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.voice-books-resource-progress input[type="range"] {
+  width: 100%;
+  accent-color: #e04444;
+}
+
+@media (max-width: 520px) {
+  .voice-books-learning-summary {
+    gap: 7px;
+  }
+
+  .voice-books-learning-summary > div {
+    padding: 10px;
+  }
+
+  .voice-books-learning-summary strong {
+    font-size: 18px;
+  }
+}
+
+/* Learning resource progress tracker */
+.voice-books-learning-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.voice-books-learning-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 12px;
+  background: rgba(255,255,255,.035);
+}
+.voice-books-learning-summary strong { font-size: 22px; }
+.voice-books-learning-summary span,
+.voice-books-learning-filter label,
+.voice-books-learning-filter > span,
+.voice-books-resource-progress-heading label {
+  font-size: 10px;
+  letter-spacing: .08em;
+  opacity: .7;
+}
+.voice-books-learning-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.voice-books-learning-filter select,
+.voice-books-resource-progress select {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: var(--panel, #171717);
+  color: inherit;
+}
+.voice-books-resource-progress {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+  max-width: 340px;
+}
+.voice-books-resource-progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.voice-books-resource-progress input[type="range"] {
+  width: 100%;
+  accent-color: #e04444;
+}
+@media (max-width: 520px) {
+  .voice-books-learning-summary { gap: 7px; }
+  .voice-books-learning-summary > div { padding: 10px; }
+  .voice-books-learning-summary strong { font-size: 18px; }
+}
+
+/* WEDNESDAY AI Learning Notes */
+.voice-books-resource-notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border, rgba(255,255,255,.12));
+}
+.voice-books-notes-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.voice-books-notes-heading strong {
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.voice-books-notes-heading span {
+  font-size: 10px;
+  opacity: .65;
+}
+.voice-books-resource-notes input,
+.voice-books-note-editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: var(--panel, #171717);
+  color: inherit;
+  font: inherit;
+}
+.voice-books-note-editor {
+  display: grid;
+  gap: 9px;
+}
+.voice-books-note-editor textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.voice-books-note-item {
+  padding: 12px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 9px;
+  background: rgba(255,255,255,.025);
+  overflow-wrap: anywhere;
+}
+.voice-books-note-item p {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+.voice-books-note-item pre {
+  overflow-x: auto;
+  padding: 10px;
+  border-radius: 7px;
+  background: rgba(0,0,0,.3);
+  white-space: pre-wrap;
+}
+.voice-books-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.voice-books-note-actions button,
+.voice-books-add-note {
+  padding: 8px 12px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.voice-books-note-actions button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.voice-books-add-note {
+  justify-self: start;
+}
+
+/* WEDNESDAY AI Flashcards and Revision Mode */
+.voice-books-revision {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--border, rgba(255,255,255,.14));
+  border-radius: 12px;
+  background: var(--panel, rgba(255,255,255,.025));
+}
+.voice-books-revision-heading {
+  display: grid;
+  gap: 5px;
+}
+.voice-books-revision-heading strong {
+  font-size: 13px;
+  letter-spacing: .09em;
+}
+.voice-books-revision-heading span,
+.voice-books-revision-count,
+.voice-books-flashcard > span,
+.voice-books-flashcard-answer > span,
+.voice-books-revision-rating > span {
+  font-size: 10px;
+  letter-spacing: .07em;
+  opacity: .7;
+}
+.voice-books-revision-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.voice-books-revision-summary > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px 8px;
+  border: 1px solid var(--border, rgba(255,255,255,.12));
+  border-radius: 8px;
+}
+.voice-books-revision-summary strong {
+  font-size: 20px;
+}
+.voice-books-revision-summary span {
+  font-size: 9px;
+  opacity: .7;
+}
+.voice-books-revision-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.voice-books-revision-filters label {
+  display: grid;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+.voice-books-revision-filters select {
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: var(--panel, #171717);
+  color: inherit;
+}
+.voice-books-flashcard {
+  display: grid;
+  gap: 13px;
+  min-height: 180px;
+  padding: 18px;
+  border: 1px solid var(--border, rgba(255,255,255,.18));
+  border-radius: 11px;
+  background: rgba(255,255,255,.035);
+  overflow-wrap: anywhere;
+}
+.voice-books-flashcard h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.voice-books-flashcard small,
+.voice-books-revision-rating small,
+.voice-books-revision-footnote {
+  font-size: 10px;
+  opacity: .65;
+}
+.voice-books-flashcard-answer {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, rgba(255,255,255,.12));
+}
+.voice-books-flashcard-answer p {
+  margin: 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.voice-books-flashcard-answer pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 11px;
+  border-radius: 7px;
+  background: rgba(0,0,0,.3);
+  white-space: pre-wrap;
+}
+.voice-books-reveal,
+.voice-books-revision-rating button,
+.voice-books-revision-navigation button {
+  padding: 10px 13px;
+  border: 1px solid var(--border, rgba(255,255,255,.2));
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.voice-books-reveal {
+  justify-self: start;
+}
+.voice-books-revision-rating {
+  display: grid;
+  gap: 10px;
+}
+.voice-books-revision-rating > div,
+.voice-books-revision-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.voice-books-revision-navigation {
+  justify-content: space-between;
+}
+.voice-books-revision-navigation button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.voice-books-revision-footnote {
+  margin: 0;
+}
+@media (max-width: 520px) {
+  .voice-books-revision {
+    padding: 12px;
+  }
+  .voice-books-revision-summary {
+    gap: 6px;
+  }
+  .voice-books-revision-summary > div {
+    padding: 9px 6px;
+  }
+  .voice-books-revision-summary strong {
+    font-size: 17px;
+  }
+  .voice-books-revision-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Smart Revision Sessions */
+.voice-books-session-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.voice-books-session-controls button {
+  border: 1px solid var(--border-color, #444);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.voice-books-session-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.voice-books-session-progress {
+  margin: 14px 0 20px;
+}
+
+.voice-books-session-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 0.85rem;
+}
+
+.voice-books-session-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.2);
+}
+
+.voice-books-session-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #d52b43;
+  transition: width 180ms ease;
+}
+
+.voice-books-session-progress > p {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Revision Mode 2.2 — Smart Review analytics */
+.voice-books-smart-stats {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--border, rgba(255,255,255,.14));
+  border-radius: 9px;
+}
+.voice-books-smart-stats > strong {
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.voice-books-smart-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.voice-books-smart-stats-grid > div,
+.voice-books-book-stats > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.voice-books-smart-stats-grid strong {
+  font-size: 21px;
+}
+.voice-books-smart-stats-grid span,
+.voice-books-book-stats small {
+  font-size: 9px;
+  opacity: .7;
+}
+.voice-books-book-stats {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border, rgba(255,255,255,.12));
+}
+.voice-books-book-stats > div {
+  gap: 4px;
+}
+.voice-books-book-stats span {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+/* Revision Mode 3.0 — Adaptive spaced repetition */
+.voice-books-due-dashboard {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid var(--border, #343434);
+  border-radius: 14px;
+  background: var(--panel, rgba(255,255,255,.025));
+}
+
+.voice-books-due-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.voice-books-due-grid > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.045);
+}
+
+.voice-books-due-grid strong {
+  font-size: 1.45rem;
+}
+
+.voice-books-due-grid span,
+.voice-books-due-target,
+.voice-books-spaced-ratings + small {
+  font-size: .75rem;
+  opacity: .8;
+}
+
+.voice-books-due-target {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.voice-books-due-target label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.voice-books-due-target select {
+  max-width: 125px;
+}
+
+.voice-books-spaced-ratings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.voice-books-spaced-ratings button {
+  min-height: 42px;
+}
+
+@media (max-width: 420px) {
+  .voice-books-spaced-ratings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Revision Mode 3.1 — Study goals and weak-card insights */
+.voice-books-insights {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  border: 1px solid var(--border, #343434);
+  border-radius: 14px;
+  background: var(--panel, rgba(255,255,255,.025));
+}
+
+.voice-books-goal-heading,
+.voice-books-weak-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice-books-goal-track,
+.voice-books-week-track {
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,.09);
+}
+
+.voice-books-goal-track {
+  height: 9px;
+}
+
+.voice-books-goal-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #42d392);
+  transition: width .25s ease;
+}
+
+.voice-books-insights p {
+  margin: 0;
+  font-size: .8rem;
+  opacity: .75;
+}
+
+.voice-books-week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+}
+
+.voice-books-week-chart > div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: .75rem;
+}
+
+.voice-books-week-track {
+  width: 100%;
+  height: 58px;
+  display: flex;
+  align-items: end;
+}
+
+.voice-books-week-track > div {
+  width: 100%;
+  min-height: 5px;
+  border-radius: 5px 5px 0 0;
+  background: var(--accent, #42d392);
+}
+
+.voice-books-week-chart small {
+  opacity: .7;
+}
+
+
+.voice-books-topic-mastery {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.voice-books-topic-heading,
+.voice-books-topic-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.voice-books-topic-heading > strong {
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+
+.voice-books-topic-heading > span,
+.voice-books-topic-item small {
+  color: var(--muted, #999);
+  font-size: 11px;
+}
+
+.voice-books-topic-mastery > p {
+  color: var(--muted, #999);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.voice-books-topic-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.voice-books-topic-item {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.voice-books-topic-title > span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.voice-books-topic-title > strong {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.voice-books-topic-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255,255,255,.1);
+}
+
+.voice-books-topic-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #d92d48);
+}
+
+.voice-books-exam {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+
+.voice-books-exam-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-books-exam-heading strong,
+.voice-books-exam-question > strong,
+.voice-books-exam-history > strong {
+  font-size: 13px;
+  letter-spacing: .07em;
+}
+
+.voice-books-exam-heading span,
+.voice-books-exam > p,
+.voice-books-exam > small,
+.voice-books-exam-history small {
+  color: var(--muted, #999);
+  font-size: 11px;
+}
+
+.voice-books-exam-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.voice-books-exam-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.voice-books-exam-controls select {
+  min-height: 38px;
+}
+
+.voice-books-exam-controls button,
+.voice-books-exam-submit,
+.voice-books-exam-result button {
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid var(--line, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: var(--accent, #d92d48);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.voice-books-exam button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.voice-books-exam-progress {
+  margin: 14px 0;
+  color: var(--muted, #999);
+  font-size: 11px;
+}
+
+.voice-books-exam-question {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--line, rgba(255,255,255,.1));
+  border-radius: 10px;
+}
+
+.voice-books-exam-question > p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.voice-books-exam-options {
+  display: grid;
+  gap: 7px;
+}
+
+.voice-books-exam-option {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid var(--line, rgba(255,255,255,.13));
+  border-radius: 8px;
+  background: rgba(255,255,255,.025);
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.voice-books-exam-option.selected {
+  border-color: var(--accent, #d92d48);
+  background: rgba(217,45,72,.12);
+}
+
+.voice-books-exam-option.correct {
+  border-color: #319b69;
+  background: rgba(49,155,105,.12);
+}
+
+.voice-books-exam-option.incorrect {
+  border-color: #d15b5b;
+  background: rgba(209,91,91,.12);
+}
+
+.voice-books-exam-explanation {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+}
+
+.voice-books-exam-explanation strong {
+  font-size: 11px;
+}
+
+.voice-books-exam-explanation p {
+  margin-bottom: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.voice-books-exam-submit {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.voice-books-exam-result {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 10px;
+}
+
+.voice-books-exam-result > strong {
+  font-size: 12px;
+}
+
+.voice-books-exam-result > div {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.voice-books-exam-history {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.voice-books-exam-history > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line, rgba(255,255,255,.1));
+  font-size: 12px;
+}
+
+.voice-books-exam-history > div small {
+  grid-column: 1 / -1;
+}
+
+
+/* Timed Mock Test */
+.voice-books-exam-timer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line, rgba(255,255,255,.15));
+  border-radius: 9px;
+  background: rgba(255,255,255,.035);
+}
+
+.voice-books-exam-timer span {
+  color: var(--muted, #999);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+.voice-books-exam-timer strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-books-exam-timer.urgent {
+  border-color: #d15b5b;
+  background: rgba(209,91,91,.10);
+}
+
+.voice-books-exam-timer.urgent strong {
+  color: #e47777;
+}
+
+.voice-books-exam-timeout {
+  padding: 10px;
+  border: 1px solid #d15b5b;
+  border-radius: 8px;
+  color: #e47777;
+  font-size: 12px;
+}
+
+
+/* Exam Practice 3.0 — analysis and readiness */
+.voice-books-exam-analysis {
+  display: grid;
+  gap: 13px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, rgba(255,255,255,.12));
+}
+
+.voice-books-exam-analysis > strong,
+.voice-books-exam-analysis-section > strong {
+  font-size: 12px;
+  letter-spacing: .06em;
+}
+
+.voice-books-exam-analysis-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.voice-books-exam-analysis-stats > div {
+  display: grid;
+  gap: 5px;
+  padding: 11px 8px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 9px;
+}
+
+.voice-books-exam-analysis-stats strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-books-exam-analysis-stats span,
+.voice-books-exam-readiness > span {
+  color: var(--muted, #999);
+  font-size: 9px;
+  letter-spacing: .04em;
+}
+
+.voice-books-exam-readiness {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line, rgba(255,255,255,.12));
+  border-radius: 10px;
+}
+
+.voice-books-exam-readiness > strong {
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-books-exam-readiness small,
+.voice-books-exam-analysis-section > small {
+  color: var(--muted, #999);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.voice-books-exam-readiness-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: rgba(255,255,255,.09);
+}
+
+.voice-books-exam-readiness-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent, #d92d48);
+  transition: width .25s ease;
+}
+
+.voice-books-exam-analysis-section {
+  display: grid;
+  gap: 9px;
+}
+
+.voice-books-exam-topic,
+.voice-books-exam-mistake {
+  display: grid;
+  gap: 5px;
+  padding: 11px;
+  border: 1px solid var(--line, rgba(255,255,255,.1));
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.voice-books-exam-topic > span,
+.voice-books-exam-mistake > strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.voice-books-exam-topic > strong {
+  font-size: 11px;
+}
+
+.voice-books-exam-topic > small,
+.voice-books-exam-mistake > small {
+  color: var(--muted, #999);
+  font-size: 10px;
+}
+
+.voice-books-exam-mistake p {
+  margin: 3px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+  .voice-books-exam-analysis-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Source navigation for weak exam concepts */
+.voice-books-exam-topic button {
+  justify-self: start;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid var(--line, rgba(255,255,255,.18));
+  border-radius: 7px;
+  background: transparent;
+  color: var(--accent, #e47777);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+
+.voice-books-exam-topic button:focus-visible {
+  outline: 2px solid var(--accent, #e47777);
+  outline-offset: 3px;
+}\n\n
+
+/* WEDNESDAY — Voice Books theme and layout refinement */
+
+/* Use the global Appearance accent throughout the module. */
+.voice-books-upload button,
+.voice-books-actions button,
+.voice-books-pagination button,
+.voice-books-search button,
+.voice-books-discover-item button,
+.voice-books-catalogue-footer button {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text, #f1e8eb);
+}
+
+.voice-books-actions button:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.voice-book-item.selected {
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.voice-books-tabs button.active {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-bottom-color: transparent;
+  color: var(--accent);
+}
+
+.voice-books-search input:focus,
+.voice-books-upload input:focus-visible,
+.voice-books-chapter-tools select:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  outline-offset: 2px;
+}
+
+.voice-book-progress-track > span {
+  background: var(--accent);
+}
+
+.voice-books-collection-buttons button,
+.voice-books-open-tech-item > a {
+  border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--accent);
+}
+
+.voice-books-collection-buttons button.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text, #fff);
+}
+
+.voice-books-explanation {
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.voice-books-reader,
+.voice-books-library,
+.voice-books-discover {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.voice-books-layout {
+  align-items: stretch;
+}
+
+.voice-books-library,
+.voice-books-reader {
+  min-width: 0;
+}
+
+.voice-books-list,
+.voice-books-text {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.2) transparent;
+}
+
+.voice-books-text {
+  line-height: 1.9;
+}
+
+.voice-books-tabs {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.voice-books-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.voice-books-tabs button {
+  flex: 0 0 auto;
+  min-height: 42px;
+}
+
+.voice-books button:focus-visible,
+.voice-books a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.voice-books button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 760px) {
+  .voice-books-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .voice-books-library,
+  .voice-books-reader {
+    border-radius: 9px;
+  }
+
+  .voice-books-list {
+    max-height: 260px;
+  }
+
+  .voice-books-text {
+    max-height: 55vh;
+    min-height: 220px;
+  }
+
+  .voice-books-reader-heading {
+    flex-wrap: wrap;
+  }
+
+  .voice-books-voice-state {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  .voice-books-panel-heading,
+  .voice-books-reader-heading {
+    padding: 13px;
+  }
+
+  .voice-books-actions {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .voice-books-actions button {
+    flex: 1 1 100%;
+    min-height: 42px;
+  }
+
+  .voice-books-exam-analysis-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-books *,
+  .voice-books *::before,
+  .voice-books *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

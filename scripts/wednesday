@@ -1,0 +1,175 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -Eeuo pipefail
+
+ROOT="${WEDNESDAY_HOME:-$HOME/hell-bot}"
+PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
+
+die() {
+  printf 'WEDNESDAY: %s\n' "$*" >&2
+  exit 1
+}
+
+service() {
+  local name="$1" url="$2"
+  if curl --noproxy '*' -fsS --max-time 3 "$url" >/dev/null 2>&1; then
+    printf '  [ONLINE]  %s\n' "$name"
+  else
+    printf '  [OFFLINE] %s\n' "$name"
+  fi
+}
+
+status() {
+  echo "WEDNESDAY AI — SERVICE STATUS"
+  service "Local AI" "http://127.0.0.1:8080/health"
+  service "Backend API" "http://127.0.0.1:8000/api/health"
+  service "Web interface" "http://127.0.0.1:5173/"
+  service "Code-server" "http://127.0.0.1:8081/"
+  echo
+  echo "Web interface: http://127.0.0.1:5173/"
+  echo "Code-server:   http://127.0.0.1:8081/"
+}
+
+doctor() {
+  local failures=0
+  check() {
+    if "$@" >/dev/null 2>&1; then
+      printf '  [OK]   %s\n' "$1"
+    else
+      printf '  [FAIL] %s\n' "$1"
+      failures=$((failures + 1))
+    fi
+  }
+
+  echo "WEDNESDAY AI — SYSTEM DIAGNOSTICS"
+  check bash --version
+  check python --version
+  check node --version
+  check npm --version
+  check curl --version
+  check git --version
+  check test -x "$ROOT/backend/.venv/bin/python"
+  check test -x "$ROOT/frontend/node_modules/.bin/vite"
+  check test -x "$ROOT/llama.cpp/build/bin/llama-server"
+  check test -f "$ROOT/models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  check test -f "$ROOT/config/.env"
+  check test -f "$ROOT/data/memory.db"
+  check test -f "$HOME/.config/code-server/config.yaml"
+  check command -v code-server
+  check test -d "$HOME/OSS"
+
+  if "$ROOT/backend/.venv/bin/python" -c \
+    'import fastapi, uvicorn, dotenv, httpx, argon2, itsdangerous' \
+    >/dev/null 2>&1; then
+    echo "  [OK]   Backend Python imports"
+  else
+    echo "  [FAIL] Backend Python imports"
+    failures=$((failures + 1))
+  fi
+
+  echo
+  echo "Service checks:"
+  service "Local AI" "http://127.0.0.1:8080/health"
+  service "Backend API" "http://127.0.0.1:8000/api/health"
+  service "Frontend" "http://127.0.0.1:5173/"
+  service "Code-server" "http://127.0.0.1:8081/"
+
+  echo
+  if [ "$failures" -eq 0 ]; then
+    echo "Diagnostics completed: no prerequisite failures."
+  else
+    echo "Diagnostics found $failures prerequisite failure(s)."
+    return 1
+  fi
+}
+
+start() {
+  [ -x "$ROOT/scripts/start-wednesday.sh" ] ||
+    die "Existing startup script is missing."
+  "$ROOT/scripts/start-wednesday.sh"
+}
+
+stop() {
+  [ -x "$ROOT/scripts/stop-wednesday.sh" ] ||
+    die "Existing stop script is missing."
+  "$ROOT/scripts/stop-wednesday.sh"
+}
+
+update() {
+  command -v git >/dev/null 2>&1 || die "Git is not installed."
+  git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
+    die "Project is not a Git repository."
+
+  if [ -z "$(git -C "$ROOT" remote)" ]; then
+    echo "No Git remote is configured."
+    echo "This local installation cannot download updates yet."
+    return 2
+  fi
+
+  if [ -n "$(git -C "$ROOT" status --porcelain)" ]; then
+    echo "Update cancelled: the project has local changes."
+    echo "No files were changed."
+    return 2
+  fi
+
+  git -C "$ROOT" pull --ff-only
+}
+
+uninstall() {
+  local target="$PREFIX/bin/wednesday"
+
+  if [ ! -f "$target" ] ||
+     ! grep -q 'WEDNESDAY_AI_ROOTLESS_LAUNCHER' "$target"; then
+    echo "No WEDNESDAY-managed launcher was found."
+    return 1
+  fi
+
+  printf 'Remove the WEDNESDAY command only? Project and data will remain. [y/N] '
+  read -r answer
+  case "$answer" in
+    y|Y|yes|YES)
+      rm -- "$target"
+      echo "WEDNESDAY command removed."
+      echo "Project, database, configuration and model were kept."
+      ;;
+    *)
+      echo "Uninstall cancelled."
+      ;;
+  esac
+}
+
+case "${1:-help}" in
+  start)     start ;;
+  stop)      stop ;;
+  restart)   stop; start ;;
+  status)    status ;;
+  doctor)    doctor ;;
+  update)    update ;;
+  uninstall) uninstall ;;
+  setup)     python "$ROOT/scripts/setup-wednesday.py" ;;
+  install)   bash "$ROOT/scripts/install-wednesday.sh" ;;
+  help|-h|--help)
+    cat <<'HELP'
+WEDNESDAY AI — Termux Rootless
+
+Usage: wednesday <command>
+
+  start       Start WEDNESDAY services
+  stop        Stop WEDNESDAY services
+  restart     Restart services
+  status      Check service availability
+  doctor      Check installation and dependencies
+  update      Update from a configured Git remote
+  setup       Configure local, cloud or hybrid AI
+  install     Install or repair the command launcher
+  uninstall   Remove only the command launcher
+  help        Show this help
+
+Local web interface: http://127.0.0.1:5173/
+HELP
+    ;;
+  *)
+    echo "Unknown command: $1"
+    echo "Run: wednesday help"
+    exit 2
+    ;;
+esac

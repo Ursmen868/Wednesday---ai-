@@ -1,0 +1,109 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+config/.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+data/
+backend/data/books/
+logs/
+
+# Node and frontend builds
+node_modules/
+dist/
+build/
+.vite/
+
+# Local IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# Large downloaded models and generated binaries
+# Downloaded model files, except required frontend runtime assets
+models/
+!frontend/public/models/
+!frontend/public/models/**
+*.gguf
+*.bin
+!frontend/public/models/human/centernet.bin
+*.safetensors
+*.onnx
+*.apk
+*.aab
+
+# Local backups and vendored third-party source
+backups/
+llama.cpp/
+hellbot-orb-patch/
+ubuntu-audit/
+
+# Frontend generated and local files
+frontend/node_modules/
+frontend/dist/
+frontend/backups/
+frontend/vite.config.js.backup
+
+# Local source recovery snapshots
+*.backup
+*.backup-*
+*.before-*
+*.black-screen-backup
+*.diagnostic-backup
+*.step1-baseline
+*.step1-config-backup
+
+# Wednesday local runtime and generated files
+/run/
+/logs/
+*.log
+*.pid
+*.sock
+*.tmp
+/.pytest_cache/
+/backups/
+/frontend.backup*/
+/hellbot-orb-patch/
+/ubuntu-audit/
+
+# Distribution archives stay outside Git
+*.tar.gz
+*.sha256
+
+# Local code-server configuration and credentials
+/backend/@TERMUX_HOME@/
+
+# Temporary source backups
+*.bak
+*.bak-*
+*.before-*
+*.pre-*
+*.backup
+*.backup-*
+*.black-screen-backup
+*.diagnostic-backup
+*.step1-baseline
+*.step1-config-backup
+
+# Old patch instructions
+/README-APPLY.txt
+
+# Local Termux runtime credentials and configuration
+**/@TERMUX_HOME@/
